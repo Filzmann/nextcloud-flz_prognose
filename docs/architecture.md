@@ -12,7 +12,7 @@ Pilot für die Vormerkung ZM-03 im systemweiten Zukunftsplan. Die App besitzt ke
 
 ## Daten und Datenschutz
 
-- Keine eigenen persistierten personenbezogenen Daten, keine AppConfig-Werte mit Personenbezug, keine Dateien, Shares oder Exporte. Daher existiert bewusst kein `resources/privacy-processing.json`; `PersonalDataProvider` und `PermissionProvider` gegen den öffentlichen flz_data_protection-V1-Vertrag sind aktuell nicht anwendbar. Diese Nichtanwendbarkeit wird bei jeder Scopeänderung neu bewertet; neue oder wesentlich erweiterte Datenklassen erhalten spätestens vor fachlicher Fertigstellung eine konkrete Provider-, Retention-, Drittpersonen- und Testaufgabe.
+- Der aktuelle Pilot rendert ausschließlich die statische Einstiegsseite und deren Navigation. Er führt keine fachliche personenbezogene Verarbeitung aus und besitzt keine eigenen persistierten personenbezogenen Daten, AppConfig-Werte mit Personenbezug, Dateien, Shares oder Exporte. `PersonalDataProvider` und `PermissionProvider` sind aktuell nicht anwendbar. `ProcessingMetadataProvider` ist für den aktuellen Umfang nicht anwendbar. Deshalb gibt es aktuell keinen `resources/privacy-processing.json`; das Fehlen der Datei allein begründet keine Nichtanwendbarkeit. Die Entscheidung gilt nur für diesen Pilotumfang und wird bei jeder Scopeänderung neu bewertet. Vor der ersten personenbezogenen Fachverarbeitung werden deren app-lokaler Processing-Katalog und die anwendbaren Provider samt Retention-, Drittpersonen- und Testaufgaben geführt.
 - Es gibt keine SQL-, Reflection-, Datei-, AppConfig- oder Migrator-Fallbacks für fehlende Provider.
 
 ## Cross-App-Grenzen
