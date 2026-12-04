@@ -26,3 +26,4 @@ Nextcloud-App `flz_prognose`: Pilot für die Vormerkung ZM-03 im systemweiten Zu
 - `docs/architecture.md`: fachliche und technische Architektur, Daten- und Integrationsgrenzen.
 - `docs/l10n-inventory.md`: Lokalisierungsinventar (Quelltexte und Kataloge).
 - `docs/manual-acceptance.md`: manuelle Prüfvorschrift.
+- `docs/manual/HANDBUCH.md`: Handbuch für Anwenderinnen/Anwender und Administratorinnen/Administratoren (PDF beim Release).
