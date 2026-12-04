@@ -5,7 +5,7 @@ Nextcloud-App `flz_prognose`: Pilot für die Vormerkung ZM-03 im systemweiten Zu
 ## Aktueller Stand (Pilot)
 
 - **Seite**: `GET /` rendert eine Pilot-Seite mit Status-Hinweis (`PageController::index`, `templates/index.php`).
-- **Menü**: Die App gehört zur Org-Suite (FLZ), nicht zu BR. Standalone (OrgSuite inaktiv) registriert ein OCP-only `StandaloneNavigationListener` den Eintrag „Personalbedarfsprognose“ (Order 88); keine statische `<navigations>`-Deklaration in `info.xml`. Navigation erteilt keine Rechte.
+- **Menü**: Die App gehört zur Org-Suite (FLZ), nicht zu BR. Der Standalone-Navigationseintrag konsumiert das zentrale Modul `SuiteNavigation` aus dem app-lokalen Vendor-Bundle `flz_shared` 0.5.0 (`vendor/flz-shared`, Suite `flz`, Order 88): `StandaloneNavigationListener` ist eine dünne Subklasse des Vendor-Listeners und registriert den Eintrag „Personalbedarfsprognose“ (Route `flz_prognose.page.index`), wenn OrgSuite nicht aktiv ist bzw. der öffentliche `SuiteMenuCapability`-Vertrag `menu_enabled === false` oder `menu_apps.flz` ohne die eigene App-ID meldet; keine statische `<navigations>`-Deklaration in `info.xml`. Navigation erteilt keine Rechte.
 - **Datenschutz**: Keine eigenen persistierten personenbezogenen Daten; `PersonalDataProvider`/`PermissionProvider` sind aktuell begründet nicht anwendbar (siehe `docs/architecture.md`).
 - **Lokalisierung**: Sichtbare Texte laufen über Nextcloud-l10n (deutsche Quelltexte markiert mit `t()`/`IL10N::t()`, Kataloge `l10n/en.*` und `l10n/en_GB.*` für Englisch, JS-Adapter `js/l10n.js`); ohne Katalogeintrag greift der deutsche Quelltext. Siehe [Lokalisierungsinventar](docs/l10n-inventory.md).
 
