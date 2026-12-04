@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { runInNewContext } from 'node:vm'
 
-const l10nUrl = new URL('../js/l10n.js', import.meta.url)
+const l10nUrl = new URL('../js/shared/l10n.js', import.meta.url)
 const source = readFileSync(l10nUrl, 'utf8')
 
 function load(locale, withTranslations) {

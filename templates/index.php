@@ -1,5 +1,5 @@
 <?php
-script('flz_prognose','l10n');
+script('flz_prognose','shared/l10n');
 script('flz_prognose','app');
 style('flz_prognose','app');
 ?>

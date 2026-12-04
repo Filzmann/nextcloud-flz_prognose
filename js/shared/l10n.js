@@ -1,6 +1,11 @@
 (function() {
     'use strict';
 
+    window.OCA = window.OCA || {};
+    window.OCA.FlzPrognose = window.OCA.FlzPrognose || {};
+    window.OCA.FlzPrognose.Shared = window.OCA.FlzPrognose.Shared || {};
+    const shared = window.OCA.FlzPrognose.Shared;
+
     const appId = 'flz_prognose';
     const root = document.documentElement;
     const defaultLocale = 'de-DE';
@@ -41,6 +46,8 @@
         },
     };
 
+    shared.l10n = l10n;
+    // Bewahrtes App-Global der bisherigen app-lokalen l10n.js-Kopien.
     window.FlzPrognose = window.FlzPrognose || {};
     window.FlzPrognose.l10n = l10n;
 })();
