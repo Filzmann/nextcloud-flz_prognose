@@ -8,3 +8,5 @@
 
 - Initialer Pilot `flz_prognose` (ZM-03): App-Scaffold mit Einstiegsseite, Standalone-Navigation, Fast-Tests und CI; keine fachlichen Funktionen, keine Datenbank.
 - L10N-Migration (ZM-06, erstes App-Repo nach `flzcalendar`-Vorbild): deutsche Quelltexte mit `t()`/`IL10N::t()` markiert, Kataloge `l10n/en.*` + `l10n/en_GB.*`, JS-Adapter `js/l10n.js`, Inventar `docs/l10n-inventory.md`; Vertragstests erzwingen Katalogvollständigkeit und Template-Markierung.
+
+- info.xml: Marketing-Positionierung (DSGVO/Self-Hosted/AGPL, Filzmann-Brand) in name/summary/description; website/bugs-URL ergänzt; l10n-Kataloge synchronisiert.
