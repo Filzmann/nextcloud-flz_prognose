@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace OCA\FlzPrognose\AppInfo;
 
 use OCA\FlzPrognose\Listener\StandaloneNavigationListener;
+use OCA\FlzPrognose\Privacy\PrognoseProviderListener;
+use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
@@ -17,6 +19,7 @@ final class Application extends App implements IBootstrap {
 
     public function register(IRegistrationContext $context): void {
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
+        $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, PrognoseProviderListener::class);
     }
 
     public function boot(\OCP\AppFramework\Bootstrap\IBootContext $context): void {}
