@@ -10,6 +10,8 @@ spl_autoload_register(static function (string $class) use ($appRoot, $workspaceR
         'OCA\\FlzPrognose\\Tests\\' => $appRoot . '/tests/',
         'OCA\\FlzPrognose\\' => $appRoot . '/lib/',
         'OCA\\FlzDataProtection\\' => $appRoot . '/tests/stubs/FlzDataProtection/',
+        'OCA\\FlzPlaner\\' => $appRoot . '/tests/stubs/FlzPlaner/',
+        'OCA\\FlzKapazitaet\\' => $appRoot . '/tests/stubs/FlzKapazitaet/',
         'OCA\\LocalBase\\Tests\\' => $workspaceRoot . '/test-harness/',
     ];
 

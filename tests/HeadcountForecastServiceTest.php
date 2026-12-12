@@ -17,17 +17,6 @@ namespace OCP\App {
 namespace {
     require_once __DIR__ . '/bootstrap.php';
 
-    $workspaceRoot = dirname(__DIR__, 2);
-    spl_autoload_register(static function (string $class) use ($workspaceRoot): void {
-        foreach (['OCA\\FlzPlaner\\' => '/flzplaner/lib/', 'OCA\\FlzKapazitaet\\' => '/flz_kapazitaet/lib/'] as $prefix => $dir) {
-            if (str_starts_with($class, $prefix)) {
-                $file = $workspaceRoot . $dir . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
-                if (is_file($file)) require_once $file;
-                return;
-            }
-        }
-    });
-
     use OCA\FlzKapazitaet\PublicApi\V1\CapacityInterval;
     use OCA\FlzKapazitaet\PublicApi\V1\CapacityQueryEvent;
     use OCA\FlzPlaner\PublicApi\V1\PlannedShiftQueryEvent;
