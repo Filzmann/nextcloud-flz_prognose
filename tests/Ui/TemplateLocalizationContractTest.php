@@ -6,9 +6,20 @@ $root = dirname(__DIR__, 2);
 $template = (string)file_get_contents($root . '/templates/index.php');
 $messages = [
     'Personalbedarfsprognose',
-    'Pilot – noch keine fachlichen Funktionen.',
-    'Pilot (ZM-03)',
-    'Diese App ist ein Pilot für die Vormerkung ZM-03 im systemweiten Zukunftsplan. Fachliche Funktionen werden erst nach den offenen Entscheidungen in ROADMAP.md umgesetzt.',
+    'Pilot ZM-03 – aggregierter Fehlbedarf pro Team und Monat (k >= 5).',
+    'Fehlbedarf (aggregiert)',
+    'Zeitraum wählen',
+    'Von',
+    'Bis',
+    'Aktualisieren',
+    'Aggregierter Fehlbedarf pro Team und Monat',
+    'Team',
+    'Monat',
+    'Teamgröße',
+    'Soll-Schichten',
+    'Gemeldete Kapazitätstage',
+    'Fehlbedarf',
+    'Keine aggregierten Daten im gewählten Zeitraum.',
 ];
 foreach ($messages as $message) {
     if (preg_match('/\$l->t\(\'' . preg_quote($message, '/') . '\'/', $template) !== 1) {
