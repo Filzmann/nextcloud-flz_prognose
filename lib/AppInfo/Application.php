@@ -18,6 +18,7 @@ final class Application extends App implements IBootstrap {
     public function __construct(array $urlParams = []) { parent::__construct(self::APP_ID, $urlParams); }
 
     public function register(IRegistrationContext $context): void {
+        $context->registerCapability(\OCA\FlzPrognose\Capability\ProductFamilyCapability::class);
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
         $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, PrognoseProviderListener::class);
     }
