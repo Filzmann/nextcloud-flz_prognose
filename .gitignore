@@ -1,6 +1,4 @@
-/vendor/*
-!/vendor/flz-shared/
-!/vendor/flz-shared/**
+/vendor/
 /node_modules/
 /build/
 /coverage/
