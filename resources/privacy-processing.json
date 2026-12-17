@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "app_id": "flz_prognose",
+  "processings": [
+    {
+      "processing_id": "headcount_forecast_aggregate",
+      "name": "Aggregierte Fehlbedarfsanzeige pro Team und Planungsmonat (ZM-03 Minimal-Pilot)",
+      "controller": {
+        "component": "Personalbedarfsprognose",
+        "business_owner": {
+          "status": "PRIVACY-DECISION-REQUIRED",
+          "affected_data": "Zuordnung der Prognose-Verantwortung zu einer kundenlokalen Rolle",
+          "planned_processing": "Betrieb der aggregierten Fehlbedarfsanzeige",
+          "missing_decision": "Welche kundenlokale Rolle fachlich für die Prognose verantwortlich ist (business_owner)",
+          "reason": "Die App kennt die kundenlokale Rollenorganisation nicht.",
+          "technical_impact": "Kein technischer Owner wird behauptet.",
+          "privacy_preserving_alternative": "Verantwortung bleibt bei der kundenlokalen Geschäftsführung dokumentiert.",
+          "responsible_party": "kundenlokal zu dokumentieren",
+          "blocking": false
+        }
+      },
+      "data_categories": [
+        "Aggregierte Soll-Schichtzahl je Team und Monat (keine Personenbezüge)",
+        "Aggregierte Anzahl gemeldeter Kapazitätstage je Team und Monat",
+        "Teamgröße als Schwellwert für die k-Anonymität (k >= 5)",
+        "Read-only Zwischendaten: Nextcloud-UIDs der Teammitglieder und Kapazitätstage im Speicher nur während des Aufrufs"
+      ],
+      "data_subjects": [
+        "Assistenzpersonen der betrachteten Teams (nur aggregiert, nie individuell ausgegeben)"
+      ],
+      "purposes": [
+        "Übersicht für berechtigte Planungsrollen: aggregierter Fehlbedarf pro Organisationseinheit (Team) und Planungszeitraum (Monat)"
+      ],
+      "access_roles": [
+        "Mitglieder der Planungsrolle (EB-Gruppe der Organisation flz_organization), serverseitig geprüft",
+        "Keine Ausgabe an Teammitglieder selbst; keine Individualansicht"
+      ],
+      "recipients": {
+        "status": "PRIVACY-DECISION-REQUIRED",
+        "affected_data": "Aggregierte Fehlbedarfszahlen je Team und Monat",
+        "planned_processing": "Anzeige für Planungsrollen und mögliche Weitergabe der Aggregat-Tabelle",
+        "missing_decision": "Ob und an wen (z. B. Geschäftsführung, Personalrat) die Aggregate weitergegeben werden dürfen",
+        "reason": "Empfängerkreis und -bedingungen sind nicht technisch ableitbar.",
+        "technical_impact": "Die App liefert die Aggregate ausschließlich an die serverseitig berechtigte Planungsrolle aus.",
+        "privacy_preserving_alternative": "Keine Weitergabe; reine Anzeige im App-Einstieg.",
+        "responsible_party": "kundenlokal zu dokumentieren",
+        "blocking": false
+      },
+      "data_sources": [
+        "Read-only über öffentliche V1-Verträge: PlannedShiftQueryEvent (flzplaner), CapacityQueryEvent (flz_kapazitaet), Team-Katalog (flzplaner), Organisations-Snapshot (flz_organization)",
+        "Keine eigene Datenbank; keine manuellen Eingaben in dieser App"
+      ],
+      "legal_basis": {
+        "status": "PRIVACY-DECISION-REQUIRED",
+        "affected_data": "Aggregierte, k-anonymisierte (k >= 5) Schicht- und Kapazitätsdaten der Teammitglieder",
+        "planned_processing": "Fehlbedarfsanzeige für Planungsrollen",
+        "missing_decision": "Kundenlokale Rechtsgrundlage (z. B. Art. 6 Abs. 1 lit. f DSGVO Interessenabwägung oder Betriebsvereinbarung) und Erforderlichkeit",
+        "reason": "Diese Entscheidung ist nicht technisch ableitbar.",
+        "technical_impact": "Keine konkrete Rechtsgrundlage wird behauptet; Ausgabe nur aggregiert mit k >= 5.",
+        "privacy_preserving_alternative": "Reine Aggregation ohne Individualbezug, keine Persistenz, keine Scores oder Rankings.",
+        "responsible_party": "kundenlokal zu dokumentieren",
+        "blocking": false
+      },
+      "retention": {
+        "policy_id": "forecast_aggregate_ephemeral",
+        "trigger": "Kein auslösendes Ereignis — die Berechnung erfolgt pro Aufruf und wird nicht gespeichert",
+        "duration_or_deadline": "P0D (keine Aufbewahrung; keine Persistenz in der App)",
+        "action": "review",
+        "conditions_or_holds": [
+          "Die App legt keine Tabellen, Dateien, Caches oder Logs mit diesen Daten an.",
+          "Bei jedem Review ist zu bestätigen, dass keine Persistenz hinzugekommen ist; anderenfalls ist diese Verarbeitung neu zu bewerten.",
+          "Quelldaten verbleiben unverändert bei den Quell-Apps (flzplaner, flz_kapazitaet) und unterliegen deren Katalogen."
+        ]
+      },
+      "logging": {
+        "audit_requirements": [
+          "Nur das Aggregat (Team, Monat, Kennzahlen) und die berechtigte Empfängerrolle dürfen in fachlichen Audit-Kontexten erscheinen",
+          "Keine UIDs, keine Einzelkapazitäten in Logs"
+        ],
+        "personal_data_policy": "Technische Fehler werden ohne Payload, ohne Exceptiontext mit Personenbezug und ohne UIDs protokolliert (App-ID, Fehlerklasse, Codeposition)."
+      },
+      "backup": {
+        "relevance": "not_applicable",
+        "restore_handling": "Die App persistiert keine Daten; ein Restore erzeugt keine Prognosedaten."
+      },
+      "exports_and_reports": {
+        "article_15_relevance": "Kein eigener Datenbestand; Art. 15 wird über die Quell-Apps (flzplaner, flz_kapazitaet) bedient. Diese App ist weder Source of Truth noch Schattenspeicher.",
+        "other_outputs": [
+          "Aggregat-Tabelle (Team, Monat, Teamgröße, Soll, Ist, Fehlbedarf) im App-Einstieg und über GET /api/prognose für berechtigte Planungsrollen"
+        ],
+        "minimization": "Nur Aggregate mit k >= 5; keine UIDs, keine Namen, keine Einzeltermine, keine Notizen, keine Scores, Rankings oder Diagnosen."
+      },
+      "data_subject_rights": {
+        "article_15": "Kein eigener persistierter Personenbezug; Betroffenenrechte werden über die Quell-Apps beantwortet. PersonalDataProvider dieser App bleibt begründet nicht anwendbar (keine eigene Persistenz).",
+        "rectification": "Berichtigung erfolgt in den Quell-Apps (flzplaner, flz_kapazitaet); die Prognose berechnet sich pro Aufruf neu.",
+        "restriction": "Einschränkung der Verarbeitung erfolgt über die Quell-Apps; eine Aggregat-Zelle unter k = 5 wird nicht ausgegeben.",
+        "erasure_or_anonymization": "Löschung in den Quell-Apps; die App hält keine Kopie."
+      },
+      "international_transfers": "Die App übermittelt selbst keine Daten an Drittländer; alle Daten bleiben auf dem eigenen Nextcloud-Server.",
+      "automated_decisions": "Keine automatisierten Entscheidungen nach AI-Act Anhang III Nr. 4: keine individuellen Prognosen, Scores, Rankings, Diagnosen oder Personalentscheidungen; reine Anzeige aggregierter Kennzahlen ohne Individualbezug, ohne Persistenz.",
+      "special_safeguards": [
+        "k-Anonymität: Teams mit weniger als 5 Mitgliedern werden unterdrückt und nicht ausgegeben",
+        "Keine Persistenz: Berechnung pro Aufruf, keine Tabellen, Dateien oder Caches",
+        "Deny-by-default: fehlende oder inkompatible Provider (flzplaner, flz_kapazitaet, flz_organization) liefern leere Teilergebnisse, nie Rechte",
+        "Serverseitige Berechtigungsprüfung (Planungsrolle EB) vor jeder Ausgabe; Navigation erteilt keine Rechte",
+        "Read-only-Zugriff nur über öffentliche V1-Verträge; kein direkter Tabellen- oder Klassenzugriff auf andere Apps"
+      ],
+      "systems": [
+        "Nextcloud",
+        "flzplaner V1 (PlannedShiftQueryEvent, Team-Katalog)",
+        "flz_kapazitaet V1 (CapacityQueryEvent)",
+        "flz_organization V1 (Organisations-Snapshot)"
+      ]
+    }
+  ]
+}
