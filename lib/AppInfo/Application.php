@@ -17,7 +17,7 @@ use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
 final class Application extends App implements IBootstrap {
     public const APP_ID = 'flz_prognose';
 
-    public function __construct(array $urlParams = []) { parent::__construct(self::APP_ID, $urlParams); }
+    public function __construct(array $urlParams = []) { require_once dirname(__DIR__, 2) . '/vendor/flz-shared/php/vendor/autoload.php'; parent::__construct(self::APP_ID, $urlParams); }
 
     public function register(IRegistrationContext $context): void {
         $context->registerCapability(\OCA\FlzPrognose\Capability\ProductFamilyCapability::class);
