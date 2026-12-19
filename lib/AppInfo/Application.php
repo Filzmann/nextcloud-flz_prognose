@@ -19,6 +19,21 @@ final class Application extends App implements IBootstrap {
 
     public function register(IRegistrationContext $context): void {
         $context->registerCapability(\OCA\FlzPrognose\Capability\ProductFamilyCapability::class);
+        $context->registerService(StandaloneNavigationListener::class, static function ($c): StandaloneNavigationListener {
+            try {
+                $capabilities = $c->get(\OC\CapabilitiesManager::class);
+            } catch (\Throwable) {
+                $capabilities = null;
+            }
+            return new StandaloneNavigationListener(
+                $c->get(\OCP\IUserSession::class),
+                $c->get(\OCP\App\IAppManager::class),
+                $c->get(\OCP\INavigationManager::class),
+                $capabilities,
+                $c->get(\OCP\IURLGenerator::class),
+                $c->get(\OCP\IL10N::class),
+            );
+        });
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
         $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, PrognoseProviderListener::class);
     }
