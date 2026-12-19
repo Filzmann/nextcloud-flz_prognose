@@ -2,7 +2,7 @@
 \OCP\Util::addScript('flz_prognose', 'shared/api-client');
 \OCP\Util::addScript('flz_prognose', 'shared/l10n');
 \OCP\Util::addScript('flz_prognose', 'shared/app-shell');
-\\OCP\\Util::addScript('flz_prognose', 'shared/components');
+\OCP\Util::addScript('flz_prognose', 'shared/components');
 script('flz_prognose','app');
 style('flz_prognose','app');
 ?>
