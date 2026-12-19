@@ -30,6 +30,30 @@
     "Fehler beim Laden der Prognose.": "Error loading the forecast.",
     "Aggregierte Kennzahlen — keine Individualdaten.": "Aggregated figures only — no individual data.",
     "Provider-Status: Organisation {organization}, flzplaner {planer}.": "Provider status: organization {organization}, flzplaner {planer}.",
-    "Teams unter der Mindestgröße von {min} Mitgliedern wurden unterdrückt: {count}.": "Teams below the minimum size of {min} members were suppressed: {count}."
+    "Teams unter der Mindestgröße von {min} Mitgliedern wurden unterdrückt: {count}.": "Teams below the minimum size of {min} members were suppressed: {count}.",
+    "Demo-Pack": "Demo pack",
+    "Das Demo-Pack legt synthetische Beispiel-Kennzahlen (aggregiert, ohne Personenbezug) und das Demokonto flz-demo-prognose-eb an. Es wird ausschließlich nach ausdrücklicher Bestätigung installiert.": "The demo pack creates synthetic example figures (aggregated, no personal data) and the demo account flz-demo-prognose-eb. It is installed only after explicit confirmation.",
+    "Fremde Konten, fremde Gruppen und fremde App-Daten bleiben unberührt.": "Foreign accounts, foreign groups and foreign app data remain untouched.",
+    "Demo-Pack ist aktiv.": "Demo pack is active.",
+    "Demo-Pack ist nicht aktiv.": "Demo pack is not active.",
+    "Ich bestätige die Installation synthetischer Demodaten.": "I confirm the installation of synthetic demo data.",
+    "Prognose-Demo-Pack installieren": "Install forecast demo pack",
+    "Ich bestätige die Entfernung der synthetischen Demodaten.": "I confirm the removal of the synthetic demo data.",
+    "Prognose-Demo-Pack entfernen": "Remove forecast demo pack",
+    "Keine Berechtigung.": "Not authorized.",
+    "Die Installation muss ausdrücklich bestätigt werden.": "The installation must be explicitly confirmed.",
+    "Die Bereinigung muss ausdrücklich bestätigt werden.": "The cleanup must be explicitly confirmed.",
+    "Demo-Daten konnten nicht installiert werden.": "Demo data could not be installed.",
+    "Demo-Daten konnten nicht entfernt werden.": "Demo data could not be removed.",
+    "Erzeugt synthetische Demo-Kennzahlen und ein Demokonto für die Personalbedarfsprognose.": "Creates synthetic demo figures and a demo account for the staffing demand forecast.",
+    "Entfernt die synthetischen Demo-Kennzahlen und das Demokonto der Personalbedarfsprognose vollständig wieder.": "Completely removes the synthetic demo figures and the demo account of the staffing demand forecast again.",
+    "synthetische Demo-Kennzahlen wurden angelegt.": "synthetic demo figures were created.",
+    "Demo-Kennzahlen wurden entfernt.": "Demo figures were removed.",
+    "Demokonten und": "demo accounts and",
+    "Demogruppen entfernt.": "demo groups removed.",
+    "Demo-Pack wird installiert …": "Installing demo pack …",
+    "Demo-Pack wird entfernt …": "Removing demo pack …",
+    "Fehler beim Demo-Pack.": "Demo pack error."
+
  }
 }

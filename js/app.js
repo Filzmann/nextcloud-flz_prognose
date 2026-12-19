@@ -50,4 +50,36 @@ if (root) {
 
   if (form) form.addEventListener('submit', (event) => { event.preventDefault(); load() })
   load()
+
+  // Demo-Pack (Admin-Bereich, DC-01): serverseitig auf Admins begrenzt, hier nur Verdrahtung.
+  const demoSection = document.getElementById('flz-prognose-demo-section')
+  if (demoSection) {
+    const demoStatus = document.getElementById('flz-prognose-demo-status')
+    const demoNotice = document.getElementById('flz-prognose-demo-notice')
+    const confirmInstall = document.getElementById('flz-prognose-demo-confirm')
+    const installBtn = document.getElementById('flz-prognose-demo-install')
+    const confirmCleanup = document.getElementById('flz-prognose-demo-cleanup-confirm')
+    const cleanupBtn = document.getElementById('flz-prognose-demo-cleanup')
+
+    const syncButtons = () => {
+      installBtn.disabled = !confirmInstall.checked
+      cleanupBtn.disabled = !confirmCleanup.checked
+    }
+    confirmInstall.addEventListener('change', syncButtons)
+    confirmCleanup.addEventListener('change', syncButtons)
+
+    async function runDemo(path, busyText, doneText) {
+      demoNotice.hidden = false
+      demoNotice.textContent = window.FlzPrognose.l10n.t(busyText)
+      try {
+        await client.request(path, { method: 'POST', body: JSON.stringify({ confirmed: true }) })
+        demoStatus.textContent = window.FlzPrognose.l10n.t(doneText)
+        demoNotice.textContent = ''
+      } catch (error) {
+        demoNotice.textContent = error?.message || window.FlzPrognose.l10n.t('Fehler beim Demo-Pack.')
+      }
+    }
+    installBtn.addEventListener('click', () => { runDemo('/api/admin/demo-pack/install', 'Demo-Pack wird installiert …', 'Demo-Pack ist aktiv.') })
+    cleanupBtn.addEventListener('click', () => { runDemo('/api/admin/demo-pack/cleanup', 'Demo-Pack wird entfernt …', 'Demo-Pack ist nicht aktiv.') })
+  }
 }

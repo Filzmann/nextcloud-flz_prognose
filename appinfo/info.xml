@@ -10,4 +10,8 @@
     <namespace>FlzPrognose</namespace>
     <category>organization</category>
     <dependencies><php min-version="8.3"/><nextcloud min-version="33" max-version="35"/></dependencies>
+    <commands>
+        <command>OCA\FlzPrognose\Command\SeedDemoCommand</command>
+        <command>OCA\FlzPrognose\Command\CleanupDemoCommand</command>
+    </commands>
 </info>
