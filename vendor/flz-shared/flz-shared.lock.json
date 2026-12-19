@@ -1,0 +1,19 @@
+{
+    "schema": 1,
+    "app_id": "flz_prognose",
+    "app_namespace": "FlzPrognose",
+    "php_namespace": "OCA\\FlzPrognose\\Vendor\\Filzmann\\Shared",
+    "browser_global": "window.OCA.FlzPrognose.Shared",
+    "packages": {
+        "php": {
+            "name": "filzmann/shared-runtime",
+            "version": "0.9.3",
+            "sha256": "15103c0879dfab918d6bbd37ddf78fc2af488e7360bff3277a2323ea47cf8a38"
+        },
+        "browser": {
+            "name": "@filzmann/shared-browser",
+            "version": "0.5.0",
+            "sha256": "602fcaf9d3977ac2b969834d651d851b095e69abf25c50cd8b36986eb68e2cb6"
+        }
+    }
+}

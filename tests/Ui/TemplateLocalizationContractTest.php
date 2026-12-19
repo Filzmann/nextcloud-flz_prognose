@@ -31,8 +31,10 @@ $stripped = (string)preg_replace('/<\?php.*?\?>/s', '', $template);
 if (preg_match('/>[^<]*[ÄÖÜäöüß][^<]*</u', $stripped) === 1) {
     throw new RuntimeException('templates/index.php enthält sichtbaren Rohtext außerhalb von t().');
 }
-if (!str_contains($template, "script('flz_prognose','l10n')") || strpos($template, "script('flz_prognose','l10n')") > strpos($template, "script('flz_prognose','app')")) {
-    throw new RuntimeException('js/l10n.js muss vor js/app.js in templates/index.php geladen werden.');
+$l10nPos = strpos($template, "\\OCP\\Util::addScript('flz_prognose', 'shared/l10n')");
+$appPos = strpos($template, "script('flz_prognose','app')");
+if ($l10nPos === false || $appPos === false || $l10nPos > $appPos) {
+    throw new RuntimeException('shared/l10n muss vor js/app.js in templates/index.php geladen werden.');
 }
 
 echo "TemplateLocalizationContractTest: OK\n";

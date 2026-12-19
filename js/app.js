@@ -15,18 +15,13 @@ if (root) {
   if (!fromInput.value) fromInput.value = iso(new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)))
   if (!toInput.value) toInput.value = iso(new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 0)))
 
+  const client = new window.OCA.FlzPrognose.Shared.api.ApiClient({ appId: 'flz_prognose' })
+
   async function load() {
     status.textContent = window.FlzPrognose.l10n.t('Laden …')
     try {
       const params = new URLSearchParams({ from: fromInput.value, to: toInput.value })
-      const response = await fetch(`${OC.generateUrl('/apps/flz_prognose/api/prognose')}?${params}`, { headers: { 'OCS-APIRequest': 'true' } })
-      const data = await response.json()
-      if (!response.ok) {
-        status.textContent = data.error || window.FlzPrognose.l10n.t('Fehler beim Laden der Prognose.')
-        table.hidden = true
-        empty.hidden = true
-        return
-      }
+      const data = await client.request(`/api/prognose?${params}`, { headers: { 'OCS-APIRequest': 'true' } })
       status.textContent = window.FlzPrognose.l10n.t('Aggregierte Kennzahlen — keine Individualdaten.')
       const ps = data.providerStatus || {}
       providerStatus.textContent = window.FlzPrognose.l10n.t('Provider-Status: Organisation {organization}, flzplaner {planer}.', { organization: ps.organization || '-', planer: ps.flzplaner || '-' })
@@ -47,7 +42,9 @@ if (root) {
         ? window.FlzPrognose.l10n.t('Teams unter der Mindestgröße von {min} Mitgliedern wurden unterdrückt: {count}.', { min: data.minGroupSize, count: data.suppressedTeams })
         : ''
     } catch (error) {
-      status.textContent = window.FlzPrognose.l10n.t('Fehler beim Laden der Prognose.')
+      status.textContent = error?.data?.error || window.FlzPrognose.l10n.t('Fehler beim Laden der Prognose.')
+      table.hidden = true
+      empty.hidden = true
     }
   }
 

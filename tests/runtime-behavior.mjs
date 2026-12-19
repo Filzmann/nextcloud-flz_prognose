@@ -3,9 +3,11 @@ import vm from 'node:vm'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 
-const l10nPath = fileURLToPath(new URL('../js/l10n.js', import.meta.url))
+const l10nPath = fileURLToPath(new URL('../js/shared/l10n.js', import.meta.url))
+const apiClientPath = fileURLToPath(new URL('../js/shared/api-client.js', import.meta.url))
 const appPath = fileURLToPath(new URL('../js/app.js', import.meta.url))
 const l10nSource = fs.readFileSync(l10nPath, 'utf8')
+const apiClientSource = fs.readFileSync(apiClientPath, 'utf8')
 const appSource = fs.readFileSync(appPath, 'utf8')
 const enCatalog = JSON.parse(fs.readFileSync(new URL('../l10n/en.json', import.meta.url), 'utf8')).translations
 
@@ -46,10 +48,11 @@ async function run(locale, withTranslations) {
       createElement: () => makeEl('dynamic'),
     },
     Intl, Date, console, URLSearchParams,
-    OC: { generateUrl: (path) => path },
-    fetch: async () => ({ ok: true, json: async () => forecastPayload }),
+    OC: { generateUrl: (path) => path, requestToken: 'test-request-token' },
   }
+  window.fetch = async () => ({ ok: true, text: async () => JSON.stringify(forecastPayload) })
   vm.runInNewContext(l10nSource, context, { filename: l10nPath })
+  vm.runInNewContext(apiClientSource, context, { filename: apiClientPath })
   vm.runInNewContext(appSource, context, { filename: appPath })
   await new Promise(resolve => setTimeout(resolve, 0))
   return elements
