@@ -8,7 +8,7 @@
       <button type="submit" id="flz-prognose-refresh"><?php p($l->t('Aktualisieren')); ?></button>
     </form>
     <p id="flz-prognose-provider-status"></p>
-    <table id="flz-prognose-table" hidden>
+    <div class="flz-table-wrap"><table id="flz-prognose-table" class="flz-table" hidden>
       <caption class="hidden-visually"><?php p($l->t('Aggregierter Fehlbedarf pro Team und Monat')); ?></caption>
       <thead>
         <tr>
@@ -21,7 +21,7 @@
         </tr>
       </thead>
       <tbody id="flz-prognose-rows"></tbody>
-    </table>
+    </table></div>
     <p id="flz-prognose-empty" hidden><?php p($l->t('Keine aggregierten Daten im gewählten Zeitraum.')); ?></p>
     <p id="flz-prognose-suppressed"></p>
   </section>
