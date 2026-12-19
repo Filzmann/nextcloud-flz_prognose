@@ -19,7 +19,9 @@ $messages = [
     'Soll-Schichten',
     'Gemeldete Kapazitätstage',
     'Fehlbedarf',
+    'Abdeckungsquote',
     'Keine aggregierten Daten im gewählten Zeitraum.',
+    'Aggregierte Bedarfsprognose ohne Individualbezug: keine Leistungsbewertung, keine Entscheidungsgrundlage für Einzelpersonen.',
 ];
 foreach ($messages as $message) {
     if (preg_match('/\$l->t\(\'' . preg_quote($message, '/') . '\'/', $template) !== 1) {

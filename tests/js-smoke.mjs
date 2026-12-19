@@ -7,6 +7,7 @@ const routes=fs.readFileSync(new URL('../appinfo/routes.php',import.meta.url),'u
 const css=fs.readFileSync(new URL('../css/app.css',import.meta.url),'utf8')
 const en=JSON.parse(fs.readFileSync(new URL('../l10n/en.json',import.meta.url),'utf8')).translations
 for(const contract of ['flz-prognose-app','flz-prognose-status','ZM-03'])if(!js.includes(contract)&&!template.includes(contract))throw new Error(`UI-Vertrag fehlt: ${contract}`)
+for(const contract of ['flz-prognose-disclaimer','Abdeckungsquote'])if(!template.includes(contract))throw new Error(`Template-Vertrag fehlt (Fehlinterpretationsschutz/Kennzahlen): ${contract}`)
 if(!js.includes('window.FlzPrognose.l10n.t('))throw new Error('app.js nutzt nicht den l10n-Adapter.')
 if(!js.includes('Shared.api.ApiClient'))throw new Error('app.js nutzt nicht den gemeinsamen ApiClient.')
 if(!l10n.includes("'flz_prognose'")||!l10n.includes('window.t'))throw new Error('shared l10n fehlt oder registriert nicht die App-ID/Domain.')

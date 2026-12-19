@@ -2,3 +2,4 @@
 #flz-prognose-app { padding: 24px; }
 #flz-prognose-app header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 #flz-prognose-status { color: var(--color-text-maxcontrast); }
+#flz-prognose-disclaimer { color: var(--color-text-maxcontrast); font-style: italic; }

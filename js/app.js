@@ -9,6 +9,7 @@ if (root) {
   const empty = document.getElementById('flz-prognose-empty')
   const suppressed = document.getElementById('flz-prognose-suppressed')
   const providerStatus = document.getElementById('flz-prognose-provider-status')
+  const disclaimer = document.getElementById('flz-prognose-disclaimer')
 
   const today = new Date()
   const iso = (d) => d.toISOString().slice(0, 10)
@@ -23,23 +24,38 @@ if (root) {
       const params = new URLSearchParams({ from: fromInput.value, to: toInput.value })
       const data = await client.request(`/api/prognose?${params}`, { headers: { 'OCS-APIRequest': 'true' } })
       status.textContent = window.FlzPrognose.l10n.t('Aggregierte Kennzahlen — keine Individualdaten.')
+      if (disclaimer && typeof data.interpretationNotice === 'string' && data.interpretationNotice !== '') {
+        disclaimer.textContent = data.interpretationNotice
+      }
       const ps = data.providerStatus || {}
-      providerStatus.textContent = window.FlzPrognose.l10n.t('Provider-Status: Organisation {organization}, flzplaner {planer}.', { organization: ps.organization || '-', planer: ps.flzplaner || '-' })
+      providerStatus.textContent = window.FlzPrognose.l10n.t('Provider-Status: Organisation {organization}, flzplaner {planer}, flz_kapazitaet {capacity}.', { organization: ps.organization || '-', planer: ps.flzplaner || '-', capacity: ps.flz_kapazitaet || '-' })
+      const formatCoverage = (coverage) => (coverage === null || coverage === undefined)
+        ? '–'
+        : new Intl.NumberFormat(window.FlzPrognose.l10n.locale, { style: 'percent', maximumFractionDigits: 1 }).format(coverage)
       rows.textContent = ''
       const list = data.rows || []
+      let skipped = 0
+      let rendered = 0
       for (const row of list) {
+        // Defense-in-Depth: Zellen unter der Mindestgröße k werden serverseitig unterdrückt; hier nie rendern
+        if (typeof row.members === 'number' && typeof data.minGroupSize === 'number' && row.members < data.minGroupSize) {
+          skipped++
+          continue
+        }
+        rendered++
         const tr = document.createElement('tr')
-        for (const value of [row.teamCode, row.month, row.members, row.plannedShifts, row.reportedDays, row.gap]) {
+        for (const value of [row.teamCode, row.month, row.members, row.plannedShifts, row.reportedDays, row.gap, formatCoverage(row.coverage)]) {
           const td = document.createElement('td')
           td.textContent = String(value)
           tr.appendChild(td)
         }
         rows.appendChild(tr)
       }
-      table.hidden = list.length === 0
-      empty.hidden = list.length !== 0
-      suppressed.textContent = (data.suppressedTeams > 0)
-        ? window.FlzPrognose.l10n.t('Teams unter der Mindestgröße von {min} Mitgliedern wurden unterdrückt: {count}.', { min: data.minGroupSize, count: data.suppressedTeams })
+      table.hidden = rendered === 0
+      empty.hidden = rendered !== 0
+      const suppressedCount = (typeof data.suppressedCells === 'number' ? data.suppressedCells : 0) + skipped
+      suppressed.textContent = (suppressedCount > 0)
+        ? window.FlzPrognose.l10n.t('Zellen unter der Mindestgröße von {min} Mitgliedern wurden unterdrückt: {count}.', { min: data.minGroupSize, count: suppressedCount })
         : ''
     } catch (error) {
       status.textContent = error?.data?.error || window.FlzPrognose.l10n.t('Fehler beim Laden der Prognose.')

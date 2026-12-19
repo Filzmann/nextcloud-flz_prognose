@@ -18,6 +18,7 @@
           <th scope="col"><?php p($l->t('Soll-Schichten')); ?></th>
           <th scope="col"><?php p($l->t('Gemeldete Kapazitätstage')); ?></th>
           <th scope="col"><?php p($l->t('Fehlbedarf')); ?></th>
+          <th scope="col"><?php p($l->t('Abdeckungsquote')); ?></th>
         </tr>
       </thead>
       <tbody id="flz-prognose-rows"></tbody>

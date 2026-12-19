@@ -6,6 +6,7 @@ namespace OCA\FlzPrognose\Controller;
 
 use OCA\FlzPrognose\AppInfo\Application;
 use OCA\FlzPrognose\Service\HeadcountForecastService;
+use OCA\FlzPrognose\Service\InstanceTimezone;
 use OCA\FlzPrognose\Service\PlanningAccessService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -19,6 +20,7 @@ final class ApiController extends Controller {
         IRequest $request,
         private PlanningAccessService $access,
         private HeadcountForecastService $forecast,
+        private ?InstanceTimezone $timezone = null,
     ) {
         parent::__construct(Application::APP_ID, $request);
     }
@@ -26,7 +28,9 @@ final class ApiController extends Controller {
     #[NoAdminRequired, NoCSRFRequired]
     public function forecast(string $from = '', string $to = ''): DataResponse {
         if ($from === '' || $to === '') {
-            $now = new \DateTimeImmutable('today', new \DateTimeZone('UTC'));
+            // Default-Zeitraum: laufender Kalendermonat in der Instanz-Zeitzone (nie Browser-lokal)
+            $zone = $this->timezone?->zone() ?? new \DateTimeZone('UTC');
+            $now = new \DateTimeImmutable('today', $zone);
             $from = $from === '' ? $now->format('Y-m-01') : $from;
             $to = $to === '' ? $now->format('Y-m-t') : $to;
         }

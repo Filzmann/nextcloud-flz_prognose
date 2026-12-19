@@ -17,6 +17,8 @@ Version 1.0 – unausgefüllte Prüfvorschrift. Lokale Einträge besitzen keinen
 | PILOT-01 | App-Seite `GET /apps/flz_prognose/` rendert nach Aktivierung mit sichtbarem Titel „Personalbedarfsprognose“ und Pilot-Hinweis | [ ] | |
 | PILOT-02 | Menü: OrgSuite inaktiv → Eintrag „Personalbedarfsprognose“ (Order 89) im App-Menü, kein Duplikat; OrgSuite aktiv → Seite weiterhin direkt erreichbar | [ ] | |
 | PILOT-03 | App-Icon (`img/app.svg`) wird im Menü geladen | [ ] | |
+| PILOT-04 | Fehlinterpretationsschutz sichtbar: Disclaimer unter der Tabelle („Aggregierte Bedarfsprognose ohne Individualbezug …“) und Statuszeile „Aggregierte Kennzahlen — keine Individualdaten.“; API-Response enthält `interpretationNotice` | [ ] | |
+| PILOT-05 | Aggregat-Tabelle mit Spalte „Abdeckungsquote“ (Prozent); unterdrückte Zellen nur als Anzahl („Zellen unter der Mindestgröße … wurden unterdrückt“), nie Inhalte; Provider-Status nennt organization, flzplaner, flz_kapazitaet | [ ] | |
 
 ## Bedienungsregression (Release-Gate)
 

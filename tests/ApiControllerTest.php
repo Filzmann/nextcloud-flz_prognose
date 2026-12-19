@@ -63,6 +63,7 @@ namespace {
 
     use OCA\FlzPrognose\Controller\ApiController;
     use OCA\FlzPrognose\Service\HeadcountForecastService;
+    use OCA\FlzPrognose\Service\InstanceTimezone;
     use OCA\FlzPrognose\Service\OrganizationSnapshotGateway;
     use OCA\FlzPrognose\Service\PlanningAccessService;
     use OCA\FlzPrognose\Service\PlanerTeamGateway;
@@ -90,16 +91,38 @@ namespace {
         }
     }
 
-    $payload = ['rows' => [['teamCode' => 'team-a', 'month' => '2026-09', 'members' => 6, 'plannedShifts' => 10, 'reportedDays' => 3, 'gap' => 7]], 'suppressedTeams' => 0, 'minGroupSize' => 5, 'providerStatus' => ['organization' => 'AVAILABLE', 'flzplaner' => 'AVAILABLE']];
+    final class ControllerTimezoneFake extends InstanceTimezone {
+        public function __construct(private string $name) {}
+        public function zone(): \DateTimeZone { return new \DateTimeZone($this->name); }
+    }
 
-    // Erfolg: 200 mit Daten und Default-Zeitraum (aktueller Monat)
+    $payload = [
+        'timezone' => 'UTC',
+        'rows' => [['teamCode' => 'team-a', 'month' => '2026-09', 'members' => 6, 'plannedShifts' => 10, 'reportedDays' => 3, 'gap' => 7, 'coverage' => 0.3]],
+        'suppressedCells' => 0,
+        'minGroupSize' => 5,
+        'providerStatus' => ['organization' => 'AVAILABLE', 'flzplaner' => 'AVAILABLE', 'flz_kapazitaet' => 'AVAILABLE'],
+        'interpretationNotice' => 'Aggregierte Bedarfsprognose ohne Individualbezug: keine Leistungsbewertung, keine Entscheidungsgrundlage für Einzelpersonen.',
+    ];
+
+    // Erfolg: 200 mit Daten und Default-Zeitraum (aktueller Monat in der Instanz-Zeitzone, Default UTC)
     $controller = new ApiController(new ControllerRequestFake(), new AccessAllowedFake(), new ForecastServiceFake($payload));
     $response = $controller->forecast('', '');
     assertSameValue(200, $response->getStatus(), 'Mit Planungsrolle muss die Prognose mit 200 antworten.');
     $data = $response->getData();
     assertSameValue('team-a', $data['rows'][0]['teamCode'], 'Die Aggregat-Zeile muss durchgereicht werden.');
+    assertSameValue(0.3, $data['rows'][0]['coverage'] ?? null, 'Die Abdeckungsquote muss durchgereicht werden.');
+    assertSameValue(true, str_contains((string)$data['interpretationNotice'], 'Individualbezug'), 'Der Fehlinterpretationsschutz-Hinweis muss in der API-Antwort stehen.');
     $monthStart = (new \DateTimeImmutable('today', new \DateTimeZone('UTC')))->format('Y-m-01');
-    assertSameValue($monthStart, $data['from'], 'Ohne from/To muss der laufende Monat als Zeitraum voreingestellt werden.');
+    assertSameValue($monthStart, $data['from'], 'Ohne from/to muss der laufende Monat (Instanz-Zeitzone, hier UTC) als Zeitraum voreingestellt werden.');
+
+    // Default-Zeitraum in der Instanz-Zeitzone (nie Browser-lokal)
+    $controllerTz = new ApiController(new ControllerRequestFake(), new AccessAllowedFake(), new ForecastServiceFake($payload), new ControllerTimezoneFake('Europe/Berlin'));
+    $responseTz = $controllerTz->forecast('', '');
+    $dataTz = $responseTz->getData();
+    $berlinMonthStart = (new \DateTimeImmutable('today', new \DateTimeZone('Europe/Berlin')))->format('Y-m-01');
+    assertSameValue($berlinMonthStart, $dataTz['from'], 'Der Default-Zeitraum muss in der Instanz-Zeitzone (Europe/Berlin) gebildet werden.');
+    assertSameValue((new \DateTimeImmutable('today', new \DateTimeZone('Europe/Berlin')))->format('Y-m-t'), $dataTz['to'], 'Der Default-Zeitraum endet am Monatsletzten der Instanz-Zeitzone.');
 
     // Verweigert: 403 ohne Planungsrolle
     $denied = new ApiController(new ControllerRequestFake(), new AccessDeniedFake(), new ForecastServiceFake($payload));

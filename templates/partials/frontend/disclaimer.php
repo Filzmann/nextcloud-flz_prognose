@@ -1,0 +1,1 @@
+  <p id="flz-prognose-disclaimer" role="note" class="flz-prognose-disclaimer"><?php p($l->t('Aggregierte Bedarfsprognose ohne Individualbezug: keine Leistungsbewertung, keine Entscheidungsgrundlage für Einzelpersonen.')); ?></p>

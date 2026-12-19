@@ -3,8 +3,8 @@
     <id>flz_prognose</id>
     <name>Personalbedarfsprognose</name>
     <summary>Pilot: Personalbedarfsprognose (ZM-03).</summary>
-    <description>Pilot-App für die Vormerkung ZM-03 im systemweiten Zukunftsplan. Aktuell nur Einstiegsseite, noch keine fachlichen Funktionen.</description>
-    <version>0.1.0-dev.1</version>
+    <description>Pilot-App für die Vormerkung ZM-03 im systemweiten Zukunftsplan: aggregierte Bedarfsprognose pro Team und Monat (k >= 5), read-only über öffentliche V1-Verträge, ohne Individualbezug.</description>
+    <version>0.1.0-dev.2</version>
     <licence>agpl</licence>
     <author>Filzmann Software</author>
     <namespace>FlzPrognose</namespace>
