@@ -15,6 +15,9 @@ const IDS = [
   'flz-prognose-app', 'flz-prognose-status', 'flz-prognose-range', 'flz-prognose-from',
   'flz-prognose-to', 'flz-prognose-table', 'flz-prognose-rows', 'flz-prognose-empty',
   'flz-prognose-suppressed', 'flz-prognose-provider-status', 'flz-prognose-disclaimer',
+  'flz-prognose-demo-section', 'flz-prognose-demo-status', 'flz-prognose-demo-notice',
+  'flz-prognose-demo-confirm', 'flz-prognose-demo-install',
+  'flz-prognose-demo-cleanup-confirm', 'flz-prognose-demo-cleanup',
 ]
 
 const NOTICE_KEY = 'Aggregierte Bedarfsprognose ohne Individualbezug: keine Leistungsbewertung, keine Entscheidungsgrundlage für Einzelpersonen.'
@@ -22,15 +25,19 @@ const NOTICE_KEY = 'Aggregierte Bedarfsprognose ohne Individualbezug: keine Leis
 function makeEl(id) {
   return {
     id, textContent: '', value: '', hidden: false, children: [],
+    checked: false, disabled: true, handlers: {},
     attrs: {},
     setAttribute(n, v) { this.attrs[n] = String(v) },
     getAttribute(n) { return n in this.attrs ? this.attrs[n] : null },
-    addEventListener() {},
+    addEventListener(type, fn) { (this.handlers[type] ??= []).push(fn) },
+    async dispatch(type) { for (const fn of this.handlers[type] ?? []) await fn({ preventDefault() {} }) },
     appendChild(c) { this.children.push(c) },
   }
 }
 
-async function run(locale, withTranslations) {
+const flush = async () => { for (let i = 0; i < 10; i++) await new Promise(resolve => setTimeout(resolve, 0)) }
+
+async function run(locale, withTranslations, demoResponse) {
   const elements = Object.fromEntries(IDS.map(id => [id, makeEl(id)]))
   const window = {}
   if (withTranslations) {
@@ -56,11 +63,13 @@ async function run(locale, withTranslations) {
     Intl, Date, console, URLSearchParams,
     OC: { generateUrl: (path) => path, requestToken: 'test-request-token' },
   }
-  window.fetch = async () => ({ ok: true, text: async () => JSON.stringify(forecastPayload) })
+  window.fetch = async (url) => String(url).includes('demo-pack')
+    ? (demoResponse ?? { ok: true, text: async () => JSON.stringify({ ok: true }) })
+    : { ok: true, text: async () => JSON.stringify(forecastPayload) }
   vm.runInNewContext(l10nSource, context, { filename: l10nPath })
   vm.runInNewContext(apiClientSource, context, { filename: apiClientPath })
   vm.runInNewContext(appSource, context, { filename: appPath })
-  await new Promise(resolve => setTimeout(resolve, 0))
+  await flush()
   return elements
 }
 
@@ -80,4 +89,28 @@ assert.ok(german['flz-prognose-status'].textContent.includes('Aggregierte Kennza
 assert.ok(german['flz-prognose-disclaimer'].textContent.includes('Individualbezug'), `de-Disclaimer muss den Fehlinterpretationsschutz zeigen, got: ${german['flz-prognose-disclaimer'].textContent}`)
 assert.ok(german['flz-prognose-suppressed'].textContent.includes('unterdrückt'), 'Unterdrückte Zellen müssen ausgewiesen werden (de).')
 assert.ok(german['flz-prognose-rows'].children[0].children[6].textContent.includes('30'), 'Abdeckungsquote muss als Prozent gerendert werden (de).')
+
+// Demo-Pack-Verdrahtung (DC-01): Bestätigungs-Checkbox schaltet die Buttons frei,
+// Install/Cleanup rufen die Admin-API und melden den Status; Fehler landen im Hinweis.
+const demo = await run('de-DE', false)
+const confirmInstall = demo['flz-prognose-demo-confirm']
+const installBtn = demo['flz-prognose-demo-install']
+const confirmCleanup = demo['flz-prognose-demo-cleanup-confirm']
+const cleanupBtn = demo['flz-prognose-demo-cleanup']
+assert.equal(installBtn.disabled, true, 'Install-Button startet deaktiviert (Template-Attribut).')
+confirmInstall.checked = true
+await confirmInstall.dispatch('change')
+assert.equal(installBtn.disabled, false, 'Nach Bestätigung muss der Install-Button aktiv sein.')
+await installBtn.dispatch('click')
+await flush()
+assert.equal(demo['flz-prognose-demo-status'].textContent, 'Demo-Pack ist aktiv.', 'Install muss den aktiven Status melden.')
+assert.equal(demo['flz-prognose-demo-notice'].textContent, '', 'Erfolgreicher Install räumt den Hinweis auf.')
+confirmCleanup.checked = true
+await confirmCleanup.dispatch('change')
+assert.equal(cleanupBtn.disabled, false, 'Nach Bestätigung muss der Cleanup-Button aktiv sein.')
+
+const demoError = await run('de-DE', false, { ok: false, status: 500, text: async () => JSON.stringify({ error: 'Demo-Pack nicht aktiv.' }) })
+await demoError['flz-prognose-demo-install'].dispatch('click')
+await flush()
+assert.equal(demoError['flz-prognose-demo-notice'].textContent, 'Demo-Pack nicht aktiv.', 'Fehler der Admin-API muss im Hinweis landen.')
 console.log('runtime-behavior: OK')
