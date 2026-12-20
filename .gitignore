@@ -1,6 +1,10 @@
-/vendor/
+/vendor/*
 /node_modules/
 /build/
 /coverage/
 /.phpunit.result.cache
 *.log
+
+# flz-shared Vendor-Bundle tracken
+!/vendor/flz-shared/
+!/vendor/flz-shared/**

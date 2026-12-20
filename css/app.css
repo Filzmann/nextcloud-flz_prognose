@@ -1,3 +1,5 @@
-#flz-prognose-app { width: 100%; max-width: none; min-height: 100%; box-sizing: border-box; background: var(--color-main-background); color: var(--color-main-text); padding: 24px; overflow-y: auto; }
+/* App-Root-Shell (Breite, Hintergrund, Scrollen) kommt aus der gemeinsamen flz-app-shell-Basis (js/shared/app-shell.js). */
+#flz-prognose-app { padding: 24px; }
 #flz-prognose-app header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 #flz-prognose-status { color: var(--color-text-maxcontrast); }
+#flz-prognose-disclaimer { color: var(--color-text-maxcontrast); font-style: italic; }

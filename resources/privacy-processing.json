@@ -21,7 +21,8 @@
       },
       "data_categories": [
         "Aggregierte Soll-Schichtzahl je Team und Monat (keine Personenbezüge)",
-        "Aggregierte Anzahl gemeldeter Kapazitätstage je Team und Monat",
+        "Aggregierte Anzahl gemeldeter Kapazitätstage (eindeutige UID-Tage) je Team und Monat",
+        "Abgeleitete Aggregate je Team und Monat: Fehlbedarf (max(0, Soll - Ist)) und Abdeckungsquote (Ist/Soll, undefiniert bei Soll = 0)",
         "Teamgröße als Schwellwert für die k-Anonymität (k >= 5)",
         "Read-only Zwischendaten: Nextcloud-UIDs der Teammitglieder und Kapazitätstage im Speicher nur während des Aufrufs"
       ],
@@ -86,9 +87,10 @@
       "exports_and_reports": {
         "article_15_relevance": "Kein eigener Datenbestand; Art. 15 wird über die Quell-Apps (flzplaner, flz_kapazitaet) bedient. Diese App ist weder Source of Truth noch Schattenspeicher.",
         "other_outputs": [
-          "Aggregat-Tabelle (Team, Monat, Teamgröße, Soll, Ist, Fehlbedarf) im App-Einstieg und über GET /api/prognose für berechtigte Planungsrollen"
+          "Aggregat-Tabelle (Team, Monat, Teamgröße, Soll, Ist, Fehlbedarf, Abdeckungsquote) im App-Einstieg und über GET /api/prognose für berechtigte Planungsrollen",
+          "Fehlinterpretationsschutz: interpretationNotice in jeder API-Antwort und sichtbarer Disclaimer in der UI (aggregierte Bedarfsprognose ohne Individualbezug, keine Leistungsbewertung, keine Entscheidungsgrundlage für Einzelpersonen)"
         ],
-        "minimization": "Nur Aggregate mit k >= 5; keine UIDs, keine Namen, keine Einzeltermine, keine Notizen, keine Scores, Rankings oder Diagnosen."
+        "minimization": "Nur Aggregate mit k >= 5 (inkl. Restzellen-Unterdrückung); keine UIDs, keine Namen, keine Einzeltermine, keine Notizen, keine Scores, Rankings oder Diagnosen."
       },
       "data_subject_rights": {
         "article_15": "Kein eigener persistierter Personenbezug; Betroffenenrechte werden über die Quell-Apps beantwortet. PersonalDataProvider dieser App bleibt begründet nicht anwendbar (keine eigene Persistenz).",
@@ -97,10 +99,13 @@
         "erasure_or_anonymization": "Löschung in den Quell-Apps; die App hält keine Kopie."
       },
       "international_transfers": "Die App übermittelt selbst keine Daten an Drittländer; alle Daten bleiben auf dem eigenen Nextcloud-Server.",
-      "automated_decisions": "Keine automatisierten Entscheidungen nach AI-Act Anhang III Nr. 4: keine individuellen Prognosen, Scores, Rankings, Diagnosen oder Personalentscheidungen; reine Anzeige aggregierter Kennzahlen ohne Individualbezug, ohne Persistenz.",
+      "automated_decisions": "Keine automatisierten Entscheidungen nach AI-Act Anhang III Nr. 4: keine individuellen Prognosen, Scores, Rankings, Diagnosen oder Personalentscheidungen; reine Anzeige aggregierter Kennzahlen ohne Individualbezug, ohne Persistenz. Sichtbarer Fehlinterpretationsschutz (interpretationNotice/Disclaimer): keine Leistungsbewertung und keine Entscheidungsgrundlage für Einzelpersonen.",
       "special_safeguards": [
-        "k-Anonymität: Teams mit weniger als 5 Mitgliedern werden unterdrückt und nicht ausgegeben",
+        "k-Anonymität: Teams mit weniger als 5 Mitgliedern (k = 5 auf jede Ausgab zelle Team x Monat) werden unterdrückt und nicht ausgegeben",
+        "Restzellen-Unterdrückung: pro Monat mit genau einer k-unterdrückten Zelle wird die größte sichtbare Zelle komplementär unterdrückt; unterdrückte Zellen werden nur als Anzahl (suppressedCells) ausgewiesen",
+        "Response-Feld-Whitelist: exakt definierte Aggregate-Felder, keine Scores/Rankings/Diagnosen/Individualfelder (vertragstestgesichert)",
         "Keine Persistenz: Berechnung pro Aufruf, keine Tabellen, Dateien oder Caches",
+        "Zeitbezug: Instanz-Zeitzone (config.php timezone), from/to inklusive Kalendertage, max. 366 Tage — nie Browser-lokal",
         "Deny-by-default: fehlende oder inkompatible Provider (flzplaner, flz_kapazitaet, flz_organization) liefern leere Teilergebnisse, nie Rechte",
         "Serverseitige Berechtigungsprüfung (Planungsrolle EB) vor jeder Ausgabe; Navigation erteilt keine Rechte",
         "Read-only-Zugriff nur über öffentliche V1-Verträge; kein direkter Tabellen- oder Klassenzugriff auf andere Apps"
