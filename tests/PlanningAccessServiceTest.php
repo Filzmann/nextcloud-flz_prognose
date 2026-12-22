@@ -2,6 +2,14 @@
 
 declare(strict_types=1);
 
+namespace OCP
+{
+    interface IL10N
+    {
+        public function t(string $text, array $parameters = []): string;
+    }
+}
+
 namespace OCP {
     interface IUser { public function getUID(): string; }
     interface IUserSession { public function getUser(): ?IUser; }
@@ -31,7 +39,14 @@ namespace {
 
     final class GroupsFake implements \OCP\IGroupManager {
         public function __construct(private array $groups) {}
-        public function getUserGroupIds(\OCP\IUser $user): array { return $this->groups; }
+        public function getUserGroupIds(\OCP\IUser $user): array
+        {
+            return $user->getUID() === 'outside' ? [] : $this->groups;
+        }
+        public function isAdmin(string $uid): bool
+        {
+            return $uid === 'admin';
+        }
     }
 
     final class OrgSnapshotFake extends OrganizationSnapshotGateway {
@@ -44,6 +59,20 @@ namespace {
     // EB-Mitglied: Zugriff erlaubt
     $service = new PlanningAccessService(new SessionFake(new UserFake('planer-1')), new GroupsFake(['EB', 'team-a']), new OrgSnapshotFake($available));
     assertSameValue('planer-1', $service->assertPlanningRole(), 'Mitglied der Planungsrolle (EB) muss Zugriff erhalten.');
+
+    $previewL10n = new class implements \OCP\IL10N
+    {
+        public function t(string $text, array $parameters = []): string
+        {
+            return $text;
+        }
+    };
+    $preview = new \OCA\FlzPrognose\Service\SuiteViewProvider($service, new GroupsFake([]), $previewL10n);
+    $target = new UserFake('planer-1');
+    assertSameValue(false, $preview(new UserFake('outside'), true)['visible'], 'Keine Prognose ohne Planungsrolle.');
+    assertSameValue(['Fehlbedarf (aggregiert)'], array_column($preview($target, true)['sections'], 'label'), 'EB erhält den Prognosebereich.');
+    assertSameValue([], $preview($target, false)['sections'], 'Menüprüfung bleibt minimal.');
+    assertSameValue('planer-1', $service->currentUid(), 'Die Session bleibt erhalten.');
 
     // Kein EB-Mitglied: verweigert
     $denied = new PlanningAccessService(new SessionFake(new UserFake('user-1')), new GroupsFake(['team-a']), new OrgSnapshotFake($available));

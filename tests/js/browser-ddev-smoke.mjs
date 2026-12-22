@@ -10,7 +10,7 @@ const CONFIG = {
     rootSelector: '#flz-prognose-app',
     headingParts: ['Personalbedarfsprognose'],
     navigateTo: null,
-    expectStatus: 404,
+    expectStatus: 200,
 };
 
 export async function run(api) {
