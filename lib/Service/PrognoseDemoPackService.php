@@ -26,7 +26,8 @@ use OCP\IAppConfig;
 final class PrognoseDemoPackService implements DemoContentPackInterface {
     public const PACK_ID = 'flz-prognose-demo';
     public const DEMO_ACCOUNT_UID = 'flz-demo-prognose-eb';
-    public const DEMO_GROUP = 'flz-demo-prognose';
+    // Reale Rollengruppe statt Demo-Gruppe, damit sie produktiv weiterverwendet wird.
+    public const DEMO_GROUP = 'EB';
     private const ACTIVE_KEY = 'demo_content_active';
     private const METRICS_KEY = 'demo_metrics';
 
