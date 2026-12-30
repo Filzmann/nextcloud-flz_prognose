@@ -118,10 +118,10 @@ Individualdaten.
   (Berechnung pro Aufruf, keine Tabellen/Dateien/Caches). `resources/privacy-processing.json`
   führt die Verarbeitung `headcount_forecast_aggregate`; `ProcessingMetadataProvider`
   ist registriert (`PrognoseProviderListener`). `PersonalDataProvider` und
-  `PermissionProvider` sind für den aktuellen Pilotumfang begründet nicht anwendbar
-  (keine eigene Persistenz personenbezogener Daten, keine eigenen Fachberechtigungen —
-  Rechte kommen aus der org-kanonischen EB-Gruppe); diese Entscheidung wird bei jeder
-  Scopeänderung neu bewertet.
+  `PermissionProvider` sind für den aktuellen Umfang nicht anwendbar.
+  Begründung: keine eigene Persistenz personenbezogener Daten und keine eigenen
+  Fachberechtigungen — Rechte kommen aus der org-kanonischen EB-Gruppe; diese
+  Entscheidung wird bei jeder Scopeänderung neu bewertet.
 - Es gibt keine SQL-, Reflection-, Datei-, AppConfig- oder Migrator-Fallbacks für fehlende Provider.
 
 ## Cross-App-Grenzen
